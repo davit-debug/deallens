@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DealLens — cockpit</title>
+<meta name="description" content="The DealLens cockpit: a 3-pane view of your private deal rooms, the buyer's offer page, and a live intelligence panel that scores intent and tells you the next move to close." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="DealLens — cockpit" />
+<meta property="og:description" content="Live buyer intelligence cockpit: deal rooms, the buyer's offer page, intent scoring, and the exact next move to close." />
+<link rel="stylesheet" href="styles/tokens.css" />
+<link rel="stylesheet" href="styles/cockpit.css" />
+<link rel="stylesheet" href="styles/replay.css" />
+<link rel="stylesheet" href="styles/app.css" />
+<link rel="stylesheet" href="styles/theme.css" />
+<link rel="stylesheet" href="styles/light.css" />
+<script>
+(function(){
+  const DL_TWEAKS = /*EDITMODE-BEGIN*/{ "theme": "aperture", "mode": "dark" }/*EDITMODE-END*/;
+  window.DL_THEME_DEFAULT = DL_TWEAKS.theme; window.DL_MODE_DEFAULT = DL_TWEAKS.mode;
+  let t = null, m = null;
+  try { t = localStorage.getItem('dl-theme'); m = localStorage.getItem('dl-mode'); } catch(e){}
+  if (!t) t = DL_TWEAKS.theme; if (!m) m = DL_TWEAKS.mode;
+  if (t && t !== 'aperture') document.documentElement.setAttribute('data-theme', t);
+  if (m === 'cream') document.documentElement.setAttribute('data-mode', 'cream');
+})();
+</script>
+</head>
+<body>
+<div class="atmosphere" aria-hidden="true">
+  <div class="glow glow-teal"></div><div class="glow glow-sky"></div><div class="glow glow-warm"></div>
+  <div class="grid"></div><div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/>
+  </linearGradient></defs></svg>
+
+<div class="app-shell" data-app-root>
+  <header class="appbar">
+    <div class="appbar-l">
+      <a class="brand" href="index.html" aria-label="DealLens home">
+        <svg class="lens" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="width:28px;height:28px">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="url(#lensGrad)" opacity="0.16"/>
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" stroke="url(#lensGrad)" stroke-width="1.4"/>
+          <circle cx="16" cy="16" r="7.5" stroke="url(#lensGrad)" stroke-width="1.6"/>
+          <circle cx="16" cy="16" r="2.6" fill="url(#lensGrad)"/>
+        </svg>
+        <span><b>Deal</b><span class="teal">Lens</span></span>
+      </a>
+      <span class="appbar-divider"></span>
+      <span class="appbar-ctx">Cockpit · 4 active rooms</span>
+    </div>
+    <div class="appbar-r">
+      <div class="seg" role="group" aria-label="Cockpit state">
+        <button data-state="loaded" aria-pressed="true">Loaded</button>
+        <button data-state="loading" aria-pressed="false">Loading</button>
+        <button data-state="empty" aria-pressed="false">Empty</button>
+        <button data-state="error" aria-pressed="false">Error</button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="buyer.html">Buyer view ↗</a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="app-cockpit"></div>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/cockpit.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/theme.js"></script>
+<script>
+(function () {
+  const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mount = document.getElementById('app-cockpit');
+  let api = null;
+
+  function loaded() {
+    api = window.Cockpit.init(mount, { initial: 'northwind', onReplay: (d) => window.ReplayModal.open(d) });
+  }
+  function loading() {
+    api = null;
+    const rail = Array.from({length:4}, () => '<div class="skel skel-row"></div>').join('');
+    const lines = (n) => Array.from({length:n}, (_,i) => `<div class="skel skel-line" style="width:${[90,70,80,55,75,60][i%6]}%"></div>`).join('');
+    mount.innerHTML = `<div class="skel-cockpit" role="status" aria-live="polite" aria-label="Loading deal rooms">
+      <div class="rail">${rail}</div>
+      <div><div class="skel skel-line" style="width:40%;height:22px"></div>${lines(3)}<div class="skel" style="height:120px;border-radius:14px"></div>${lines(2)}</div>
+      <div class="intel"><div class="skel" style="height:90px;border-radius:14px"></div><div class="skel" style="height:130px;border-radius:14px"></div><div class="skel" style="height:180px;border-radius:14px"></div></div>
+    </div>`;
+  }
+  function empty() {
+    api = null;
+    mount.innerHTML = `<div class="state-panel">
+      <div class="state-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12c0-3 3-5 9-5s9 2 9 5-3 5-9 5-9-2-9-5Z"/><circle cx="8.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+      <h3>No deal rooms yet</h3>
+      <p>Create your first private deal room to start capturing buyer intelligence. Every room you share begins reporting back in real time.</p>
+      <a class="btn btn-primary on-teal" href="buyer.html">Preview a deal room ↗</a>
+    </div>`;
+  }
+  function error() {
+    api = null;
+    mount.innerHTML = `<div class="state-panel error" role="alert">
+      <div class="state-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".4" fill="currentColor"/><path d="M10.3 3.9 2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+      <h3>Couldn't reach the intelligence API</h3>
+      <p>We hit a snag loading your deal rooms. Your telemetry is safe — the cockpit just couldn't fetch it.</p>
+      <button class="btn btn-primary on-teal" data-retry>Retry</button>
+    </div>`;
+    mount.querySelector('[data-retry]').addEventListener('click', () => setState('loading', true));
+  }
+
+  const map = { loaded, loading, empty, error };
+  function setState(name, demoFlow) {
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.state === name ? 'true' : 'false'));
+    map[name]();
+    // when retrying, simulate fetch then resolve to loaded
+    if (demoFlow && name === 'loading') {
+      setTimeout(() => setState('loaded'), RM ? 200 : 1100);
+    }
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setState(b.dataset.state)));
+  setState('loaded');
+})();
+</script>
+</body>
+</html>

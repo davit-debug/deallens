@@ -1,0 +1,84 @@
+/* ============================================================
+   DealLens — Cream light mode  (data-mode="cream")
+   Inverts surfaces to warm paper, darkens both the cool accent
+   and the warm heat scale for legibility on light. The Clarity
+   recording stage stays light in both modes (it's the buyer's page).
+   ============================================================ */
+[data-mode="cream"] {
+  /* warm paper surfaces */
+  --bg: #f4f1e9;
+  --bg-2: #ece8de;
+  --surface: #ffffff;
+  --surface-2: #faf7f1;
+  --line: #e7e2d6;
+  --line-2: #d8d2c4;
+  --text: #1a1d24;
+  --dim: #555c68;
+  --mute: #767c88;
+
+  /* darkened cool accent (aperture) — readable as text AND as a fill */
+  --teal: #0f9b8e; --sky: #0284c7;
+  --teal-rgb: 15,155,142; --sky-rgb: 2,132,199;
+
+  /* darkened warm heat scale (still semantic: hot / warm / cold) */
+  --amber: #b4690e;
+  --orange: #d2541b;
+  --hot: #e11d48;
+  --cold: #51607a;
+
+  --shadow-1: 0 1px 0 rgba(255,255,255,0.7) inset, 0 14px 30px -20px rgba(60,54,38,0.20);
+  --shadow-2: 0 1px 0 rgba(255,255,255,0.8) inset, 0 28px 64px -30px rgba(60,54,38,0.28);
+  --glow-teal: 0 0 0 1px rgba(var(--teal-rgb),0.30), 0 10px 40px -10px rgba(var(--teal-rgb),0.25);
+}
+
+/* per-theme darkened accents in cream mode */
+[data-mode="cream"][data-theme="iceline"]     { --teal:#0891b2; --sky:#0284c7; --teal-rgb:8,145,178;  --sky-rgb:2,132,199; }
+[data-mode="cream"][data-theme="aurora"]      { --teal:#047857; --sky:#0d9488; --teal-rgb:4,120,87;   --sky-rgb:13,148,136; }
+[data-mode="cream"][data-theme="ultraviolet"] { --teal:#7c3aed; --sky:#6366f1; --teal-rgb:124,58,237;  --sky-rgb:99,102,241; }
+[data-mode="cream"][data-theme="royal"]       { --teal:#2563eb; --sky:#4f46e5; --teal-rgb:37,99,235;   --sky-rgb:79,70,229; }
+
+/* ---- atmosphere: paper, not void ---- */
+[data-mode="cream"] .atmosphere .grain { display: none; }
+[data-mode="cream"] .atmosphere .glow { opacity: 0.42; filter: blur(55px); }
+[data-mode="cream"] .atmosphere .glow-warm { opacity: 0.3; }
+[data-mode="cream"] .atmosphere .grid {
+  background-image:
+    linear-gradient(to right, rgba(40,44,60,0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40,44,60,0.045) 1px, transparent 1px);
+}
+[data-mode="cream"] ::selection { color: var(--text); }
+
+/* ---- buttons ---- */
+[data-mode="cream"] .btn:not(.btn-primary) { background: #ffffff; }
+[data-mode="cream"] .btn-ghost { background: transparent; }
+[data-mode="cream"] .btn-primary { color: #ffffff; background: linear-gradient(120deg, var(--teal), var(--sky)); }
+[data-mode="cream"] .rp-pp { color: #ffffff; }
+
+/* ---- cockpit surfaces (override hardcoded dark) ---- */
+[data-mode="cream"] .cockpit { background: linear-gradient(180deg, #ffffff, var(--bg-2)); }
+[data-mode="cream"] .rail { background: rgba(26,29,36,0.015); }
+[data-mode="cream"] .intel { background: rgba(26,29,36,0.022); }
+[data-mode="cream"] .deal-row:hover { background: rgba(26,29,36,0.035); }
+[data-mode="cream"] .replay-thumb { background: #1b2230; }
+[data-mode="cream"] .replay-scrub { background: rgba(255,255,255,0.22); }
+
+/* ---- marketing nav / app bar ---- */
+[data-mode="cream"] .nav { background: rgba(244,241,233,0.7); }
+[data-mode="cream"] .nav.scrolled { background: rgba(244,241,233,0.86); }
+[data-mode="cream"] .appbar { background: rgba(244,241,233,0.85); }
+
+/* ---- replay modal chrome (the stage itself stays light) ---- */
+[data-mode="cream"] .replay-backdrop { background: rgba(60,54,38,0.32); }
+[data-mode="cream"] .rp-eventlabel { background: rgba(255,255,255,0.9); }
+[data-mode="cream"] .rp-side { background: rgba(26,29,36,0.022); }
+[data-mode="cream"] .rp-close:hover { background: rgba(26,29,36,0.04); }
+[data-mode="cream"] .replay-play i { background: rgba(255,255,255,0.85); }
+
+/* ---- tweaks panel ---- */
+[data-mode="cream"] .tw-close:hover,
+[data-mode="cream"] .tw-opt:hover { background: rgba(26,29,36,0.035); }
+[data-mode="cream"] .tw-swatch { border-color: rgba(0,0,0,0.1); }
+
+/* ---- cold-state contrast (pills / tags read on paper) ---- */
+[data-mode="cream"] .pill-cold { color: var(--cold); background: rgba(81,96,122,0.1); }
+[data-mode="cream"] .tag-cold { color: var(--cold); background: rgba(81,96,122,0.1); border-color: rgba(81,96,122,0.35); }

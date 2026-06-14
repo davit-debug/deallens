@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DealLens — turn every shared proposal into live buyer intelligence</title>
+<meta name="description" content="DealLens is a private B2B deal room that turns every shared proposal into live buyer intelligence — identify the buyer, score intent 0-100, and get the exact next move to close." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="DealLens — turn every shared proposal into live buyer intelligence" />
+<meta property="og:description" content="A private B2B deal room that turns every shared proposal into live buyer intelligence. See who's reading, how hot they are, and the exact next move to close." />
+<link rel="stylesheet" href="styles/tokens.css" />
+<link rel="stylesheet" href="styles/marketing.css" />
+<link rel="stylesheet" href="styles/cockpit.css" />
+<link rel="stylesheet" href="styles/replay.css" />
+<link rel="stylesheet" href="styles/theme.css" />
+<link rel="stylesheet" href="styles/light.css" />
+<script>
+(function(){
+  const DL_TWEAKS = /*EDITMODE-BEGIN*/{
+    "theme": "aurora",
+    "mode": "dark"
+  }/*EDITMODE-END*/;
+  window.DL_THEME_DEFAULT = DL_TWEAKS.theme; window.DL_MODE_DEFAULT = DL_TWEAKS.mode;
+  let t = null, m = null;
+  try { t = localStorage.getItem('dl-theme'); m = localStorage.getItem('dl-mode'); } catch(e){}
+  if (!t) t = DL_TWEAKS.theme; if (!m) m = DL_TWEAKS.mode;
+  if (t && t !== 'aperture') document.documentElement.setAttribute('data-theme', t);
+  if (m === 'cream') document.documentElement.setAttribute('data-mode', 'cream');
+})();
+</script>
+</head>
+<body>
+<div class="atmosphere" aria-hidden="true">
+  <div class="glow glow-teal"></div><div class="glow glow-sky"></div><div class="glow glow-warm"></div>
+  <div class="grid"></div><div class="grain"></div>
+</div>
+
+<!-- shared lens logo def -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/>
+  </linearGradient></defs></svg>
+
+<div data-app-root>
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="DealLens home">
+      <svg class="lens" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="url(#lensGrad)" opacity="0.16"/>
+        <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" stroke="url(#lensGrad)" stroke-width="1.4"/>
+        <circle cx="16" cy="16" r="7.5" stroke="url(#lensGrad)" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="2.6" fill="url(#lensGrad)"/>
+      </svg>
+      <span><b>Deal</b><span class="teal">Lens</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#problem">The problem</a>
+      <a href="#how">How it works</a>
+      <a href="#demo">Live demo</a>
+      <a href="#why">Why now</a>
+      <a href="DealLens-Flagship.html">Flagship</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="app.html">Open cockpit</a>
+      <a class="btn btn-primary btn-sm on-teal" href="#demo">See the live demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <span class="eyebrow" data-reveal>B2B Deal Intelligence</span>
+      <h1 data-reveal>You sent the proposal.<br/>Then <em>silence.</em></h1>
+      <p class="hero-sub" data-reveal>DealLens turns every shared proposal into a private B2B deal room — and a live intelligence engine. See who's reading, what they linger on, how hot they are, and the exact next move to close. No more guessing in the dark.</p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-primary on-teal" href="#demo">See the live demo</a>
+        <a class="btn btn-ghost" href="#how">How it works ↓</a>
+      </div>
+      <div class="hero-note" data-reveal>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
+        Microsoft Clarity replays + a first-party journey engine — no third-party cookies.
+      </div>
+    </div>
+
+    <div class="preview" data-reveal>
+      <div class="preview-card">
+        <div class="preview-top">
+          <span class="preview-live"><span class="pulse" aria-hidden="true"><i></i></span> Live · buyer on page</span>
+          <span class="tag tag-teal"><span class="dot"></span> Cockpit</span>
+        </div>
+        <div class="mini">
+          <div class="mini-label">Buyer identified</div>
+          <div class="mini-id-row">
+            <div>
+              <div class="mini-id-name">Northwind Pharma</div>
+              <div class="mini-id-src">via IP · corporate ISP · Tbilisi · 3rd visit today</div>
+            </div>
+            <span class="tag tag-hot"><span class="dot"></span> Hot</span>
+          </div>
+        </div>
+        <div class="mini">
+          <div class="mini-label">Engagement</div>
+          <div class="mini-eng">
+            <div class="mini-score" data-countup="92">0</div>
+            <ul>
+              <li><b>Pricing</b> viewed 4×</li>
+              <li><b>ROI</b> section · 3m 12s</li>
+              <li><b>Case studies</b> opened</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">The black box</span>
+      <h2>Your best proposal disappears the second you hit send.</h2>
+      <p>The moment a buyer's interest is highest, you go blind. Three failures, every deal.</p>
+    </div>
+    <div class="prob-grid" data-reveal data-reveal-group>
+      <article class="prob-card card">
+        <div class="prob-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3v5h5"/><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9 14l2 2 4-4" opacity=".4"/></svg></div>
+        <h3>PDFs vanish</h3>
+        <p>You attach a deck and it's gone — forwarded, downloaded, screenshotted. Zero signal on what happened next.</p>
+        <div class="prob-stat"><b>0%</b> of attached proposals report back <span class="confirm">CONFIRM</span></div>
+      </article>
+      <article class="prob-card card">
+        <div class="prob-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Follow-up is a guess</h3>
+        <p>Was it the price? The timing? You ping on a hunch, at the wrong moment, with the wrong message — and lose momentum.</p>
+        <div class="prob-stat"><b>~48h</b> median blind window before you act <span class="confirm">CONFIRM</span></div>
+      </article>
+      <article class="prob-card card">
+        <div class="prob-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12c0-3 3-5 9-5s9 2 9 5-3 5-9 5-9-2-9-5Z"/><circle cx="8.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+        <h3>The buyer is anonymous</h3>
+        <p>Even when interest spikes, you can't see who. A returning, pricing-obsessed visitor stays a faceless hit in analytics.</p>
+        <div class="prob-stat"><b>—</b> contacts resolved from a shared link <span class="confirm">CONFIRM</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">How it works</span>
+      <h2>Identify <em>→</em> score <em>→</em> close.</h2>
+      <p>A private room replaces the PDF. Everything inside is tracked, recorded, and scored — then translated into a move.</p>
+    </div>
+    <div class="how-grid" data-reveal data-reveal-group>
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <h3>Build a private deal room</h3>
+        <p>Replace the attached proposal with a branded, per-account room of offer blocks: summary, ROI, pricing, case studies, scope.</p>
+        <div class="flow-row"><span class="flow-chip"><span class="d"></span>offer blocks</span><span class="flow-chip"><span class="d"></span>per-account link</span><span class="flow-chip"><span class="d"></span>first-party beacon</span></div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <h3>The buyer engages</h3>
+        <p>Every section emits a tracked event — dwell, scroll, revisits. Microsoft Clarity records the session, tied to a first-party visitor id.</p>
+        <div class="flow-row"><span class="flow-chip"><span class="d"></span>per-section dwell</span><span class="flow-chip"><span class="d"></span>clarity replay</span><span class="flow-chip"><span class="d"></span>identity resolve</span></div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <h3>Intelligence tells you to close</h3>
+        <p>The engine identifies the account, scores intent on server-truth, and hands you a specific, timed next move — not a dashboard to interpret.</p>
+        <div class="flow-row"><span class="flow-chip"><span class="d"></span>intent score</span><span class="flow-chip"><span class="d"></span>why-this-score</span><span class="flow-chip"><span class="d"></span>AI close move</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE DEMO ============ -->
+<section class="section demo" id="demo">
+  <div class="wrap">
+    <div class="demo-head" data-reveal>
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Live demo</span>
+        <h2>The cockpit, with real data.</h2>
+        <p>Select a deal room on the left. The buyer's offer page renders in the center; intelligence updates on the right.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="app.html">Open full cockpit ↗</a>
+    </div>
+    <div data-reveal>
+      <div id="demo-cockpit"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY NOW ============ -->
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Why it wins</span>
+      <h2>The proposal is the highest-intent moment in the funnel. <em>Own it.</em></h2>
+    </div>
+    <div class="why-grid" data-reveal data-reveal-group>
+      <div class="metric teal"><b>92</b><span>Peak intent score on a live, identified buyer</span></div>
+      <div class="metric warm"><b>4×</b><span>Pricing re-views before a hot buyer calls back</span></div>
+      <div class="metric teal"><b>1st</b><span>party data — no third-party cookies, privacy-first</span></div>
+      <div class="metric warm"><b>0</b><span>Dashboards to interpret — you get the move</span></div>
+    </div>
+    <div class="why-cols">
+      <div class="why-list" data-reveal data-reveal-group>
+        <div class="why-item"><span class="n">01</span><div><h4>The wedge is the offer itself</h4><p>The shared proposal is the single highest-intent moment in any B2B deal. DealLens instruments exactly that moment instead of the rest of the funnel.</p></div></div>
+        <div class="why-item"><span class="n">02</span><div><h4>AI on privacy-first, first-party data</h4><p>Identity, scoring, and the close move run on your own first-party signals — corporate-IP resolution, dwell, recency — not a borrowed cookie graph.</p></div></div>
+        <div class="why-item"><span class="n">03</span><div><h4>Built on a working engine</h4><p>Real beacons, real Clarity recordings, a transparent server-side scoring heuristic. The cockpit only maps score to color — the truth lives on the backend.</p></div></div>
+        <div class="why-item"><span class="n">04</span><div><h4>Born global from Tbilisi</h4><p>Designed for cross-border B2B from day one — global currency, time-zone-aware recency, and a team shipping a real product, not a pitch deck.</p></div></div>
+      </div>
+      <aside class="glance" data-reveal>
+        <h4>At a glance</h4>
+        <dl>
+          <div class="grow"><dt>Category</dt><dd>Deal intelligence</dd></div>
+          <div class="grow"><dt>Model</dt><dd>SaaS · per-seat + room volume</dd></div>
+          <div class="grow"><dt>Buyer</dt><dd>B2B sales & agency owners</dd></div>
+          <div class="grow"><dt>Wedge</dt><dd>The shared proposal</dd></div>
+          <div class="grow"><dt>Stage</dt><dd>Working engine · early access</dd></div>
+          <div class="grow"><dt>Moat</dt><dd>First-party journey graph</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final">
+  <div class="wrap" data-reveal>
+    <span class="eyebrow" style="justify-content:center">Stop guessing</span>
+    <h2 style="margin-top:18px">Stop guessing. <em>See the deal.</em></h2>
+    <p>Watch a hot buyer move through pricing in real time — then get told exactly when to call.</p>
+    <div class="final-cta">
+      <button class="btn btn-primary on-teal" data-replay-demo>Replay the live demo</button>
+      <a class="btn btn-ghost" href="app.html">Open the cockpit ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="#top" style="font-size:17px">
+      <svg class="lens" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="width:26px;height:26px">
+        <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="url(#lensGrad)" opacity="0.16"/>
+        <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" stroke="url(#lensGrad)" stroke-width="1.4"/>
+        <circle cx="16" cy="16" r="7.5" stroke="url(#lensGrad)" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="2.6" fill="url(#lensGrad)"/>
+      </svg>
+      <span><b>Deal</b><span class="teal">Lens</span></span>
+    </a>
+    <span class="footer-badge"><span class="d"></span> Built in Tbilisi · for the world</span>
+    <span class="footer-meta">Fictional demo data · sample deal rooms</span>
+  </div>
+</footer>
+</div><!-- /app-root -->
+
+<script src="js/data.js"></script>
+<script src="js/cockpit.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/marketing.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>

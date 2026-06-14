@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEO Growth Partnership — prepared for Northwind Pharma</title>
+<meta name="description" content="A private DealLens deal room: your tailored proposal with projected ROI, pricing, case studies, and scope — all in one branded page." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="SEO Growth Partnership — a private deal room" />
+<meta property="og:description" content="A private, branded proposal room with projected ROI, pricing, case studies, and scope, prepared just for you." />
+<link rel="stylesheet" href="styles/tokens.css" />
+<link rel="stylesheet" href="styles/cockpit.css" />
+<link rel="stylesheet" href="styles/app.css" />
+<link rel="stylesheet" href="styles/theme.css" />
+<link rel="stylesheet" href="styles/light.css" />
+<script>
+(function(){
+  const DL_TWEAKS = /*EDITMODE-BEGIN*/{ "theme": "aperture", "mode": "dark" }/*EDITMODE-END*/;
+  window.DL_THEME_DEFAULT = DL_TWEAKS.theme; window.DL_MODE_DEFAULT = DL_TWEAKS.mode;
+  let t = null, m = null;
+  try { t = localStorage.getItem('dl-theme'); m = localStorage.getItem('dl-mode'); } catch(e){}
+  if (!t) t = DL_TWEAKS.theme; if (!m) m = DL_TWEAKS.mode;
+  if (t && t !== 'aperture') document.documentElement.setAttribute('data-theme', t);
+  if (m === 'cream') document.documentElement.setAttribute('data-mode', 'cream');
+})();
+</script>
+</head>
+<body>
+<div class="atmosphere" aria-hidden="true">
+  <div class="glow glow-teal"></div><div class="glow glow-sky"></div><div class="glow glow-warm"></div>
+  <div class="grid"></div><div class="grain"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/>
+  </linearGradient></defs></svg>
+
+<header class="nav" style="position:static;background:transparent;border-bottom:1px solid var(--line)">
+  <div class="wrap nav-inner" style="max-width:860px">
+    <a class="brand" href="index.html" style="font-size:16px">
+      <svg class="lens" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="width:26px;height:26px">
+        <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="url(#lensGrad)" opacity="0.16"/>
+        <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" stroke="url(#lensGrad)" stroke-width="1.4"/>
+        <circle cx="16" cy="16" r="7.5" stroke="url(#lensGrad)" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="2.6" fill="url(#lensGrad)"/>
+      </svg>
+      <span><b>Deal</b><span class="teal">Lens</span></span>
+    </a>
+    <a class="btn btn-ghost btn-sm" href="app.html">← Back to cockpit</a>
+  </div>
+</header>
+
+<main class="buyer" id="buyer"></main>
+
+<!-- consent banner, always honored -->
+<div class="consent" id="consent" role="region" aria-label="Privacy consent">
+  <p><b>This room remembers your visit.</b> We use first-party analytics and a session recording to improve this proposal for you. No third-party cookies. You're in control.</p>
+  <div class="consent-actions">
+    <button class="btn btn-sm btn-ghost" data-consent="decline">Decline</button>
+    <button class="btn btn-sm btn-primary on-teal" data-consent="accept">Accept</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+(function () {
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 4 4 10-10"/></svg>';
+
+  const roi = OFFER.roi.map(r => `<div class="roi-card"><div class="roi-k ${r.accent}">${r.k}</div><div class="roi-label">${esc(r.label)}</div><div class="roi-sub">${esc(r.sub)}</div></div>`).join('');
+  const price = OFFER.pricing.map(p => `<div class="price-card ${p.featured?'feat':''}">${p.featured?'<span class="price-ribbon">Recommended</span>':''}<div class="price-name">${esc(p.name)}</div><div class="price-amt"><b>${esc(p.price)}</b><span>${esc(p.cadence)}</span></div><div class="price-blurb">${esc(p.blurb)}</div><ul class="price-points">${p.points.map(pt=>`<li>${check}<span>${esc(pt)}</span></li>`).join('')}</ul></div>`).join('');
+  const cases = OFFER.cases.map(c => `<div class="case-card"><div class="case-stat">${esc(c.stat)}</div><div class="case-name">${esc(c.name)}</div><div class="case-sub">${esc(c.sub)}</div></div>`).join('');
+  const scope = OFFER.scope.map(s => `<div class="scope-item"><div class="scope-phase">${esc(s.phase)}</div><div><div class="scope-title">${esc(s.title)}</div><div class="scope-detail">${esc(s.detail)}</div></div></div>`).join('');
+
+  // NOTE: no score, no ring, no journey, no "tracked" badges — buyer sees a clean offer.
+  document.getElementById('buyer').innerHTML = `
+    <div class="buyer-top">
+      <div class="buyer-prepared">Prepared for · <b>NORTHWIND PHARMA</b></div>
+      <span class="tag tag-teal"><span class="dot"></span> Private</span>
+    </div>
+    <div class="eyebrow" style="margin-bottom:14px">Private deal room</div>
+    <h1>${esc(OFFER.title)}</h1>
+    <p class="buyer-lead">${esc(OFFER.summary)}</p>
+
+    <section class="buyer-sec"><span class="block-h">Projected ROI</span><div class="roi-grid">${roi}</div></section>
+    <section class="buyer-sec"><span class="block-h">Pricing</span><div class="price-grid">${price}</div></section>
+    <section class="buyer-sec"><span class="block-h">Case studies</span><div class="case-grid">${cases}</div></section>
+    <section class="buyer-sec"><span class="block-h">Scope &amp; timeline</span><div class="scope-list">${scope}</div></section>
+    <section class="buyer-sec">
+      <div class="approve"><div><div class="block-h" style="margin-bottom:6px">Approve</div><p>Ready to move forward? Approve to kick off the audit this week.</p></div><button class="btn btn-primary on-teal">Approve the offer</button></div>
+    </section>`;
+
+  const consent = document.getElementById('consent');
+  consent.querySelectorAll('[data-consent]').forEach(b => b.addEventListener('click', () => {
+    consent.classList.add('hidden');
+  }));
+})();
+</script>
+<script src="js/theme.js"></script>
+</body>
+</html>
